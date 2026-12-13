@@ -1,0 +1,6 @@
+{
+  "name": "Healthier Chef",
+  "description": "Telah — Food Heals: Holistic private chef, weekly meal plans, catering, retreats, and wellness journal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

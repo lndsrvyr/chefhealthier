@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Weekly Meal Planner &amp; Grocery List | Healthier Chef</title>
+  <meta name="description" content="Drag and drop Healthier Chef recipes into daily breakfast, lunch, and dinner slots and generate a consolidated grocery shopping list.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/globals.css">
+  <link rel="stylesheet" href="styles/site.css">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" style="mix-blend-mode:normal;color:var(--paper);background:var(--forest-deep)">
+    <a class="wordmark" href="index.html"><img class="wordmark-logo" src="assets/logo/healthier-chef-wordmark-dark.png" alt="Healthier Chef" width="820" height="98"></a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="index.html#services">Services</a>
+      <a href="recipes.html">Recipes</a>
+      <a href="meal-planner.html" aria-current="page">Meal Planner</a>
+      <a href="index.html#regions">Areas</a>
+      <a href="blog.html">Journal</a>
+    </nav>
+    <a class="nav-book" href="inquire.html?service=weekly-meals">Start an inquiry <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Open menu"><span></span><span></span></button>
+  </header>
+
+  <aside class="site-menu" id="siteMenu" aria-hidden="true" aria-label="Menu">
+    <div class="menu-inner">
+      <div class="menu-top"><span class="eyebrow">Private chef / organic wellness</span><button class="icon-button" id="menuClose" aria-label="Close menu">×</button></div>
+      <nav class="menu-links">
+        <a href="index.html">Home <span>01</span></a>
+        <a href="recipes.html">Recipes <span>02</span></a>
+        <a href="meal-planner.html">Meal Planner <span>03</span></a>
+        <a href="blog.html">Journal <span>04</span></a>
+        <a href="faq.html">FAQ <span>05</span></a>
+      </nav>
+      <div class="menu-foot"><p>Plan your nourishing week and bring Telah’s kitchen rhythms home.</p><a class="button button-light" href="inquire.html?service=weekly-meals">Start an inquiry <span>↗</span></a></div>
+    </div>
+  </aside>
+
+  <main id="main" class="planner-page">
+    <section class="planner-shell">
+      <div class="planner-header">
+        <div class="section-intro">
+          <p class="eyebrow">Healthier Chef / Weekly Planner</p>
+          <h1 class="planner-title">Weekly meal<br><em>calendar.</em></h1>
+          <p>Drag recipes from the library into daily breakfast, lunch, and dinner slots. Your consolidated grocery shopping list updates automatically.</p>
+        </div>
+        <div class="planner-toolbar" role="toolbar" aria-label="Meal planner controls">
+          <span class="planner-summary tabular-nums" id="plannerSummary">0 of 21 slots planned</span>
+          <label class="planner-scale">
+            <span>Portions</span>
+            <select id="portionScale">
+              <option value="1">1× Standard</option>
+              <option value="2">2× Household</option>
+              <option value="4">4× Family</option>
+            </select>
+          </label>
+          <button class="button button-dark" id="loadSampleWeek" type="button">Load sample week</button>
+          <button class="text-link" id="clearWeekBtn" type="button">Clear week</button>
+        </div>
+      </div>
+
+      <p class="planner-live-banner" id="plannerBanner" aria-live="polite" hidden></p>
+
+      <div class="planner-workspace">
+        <aside class="planner-library" aria-label="Recipe library">
+          <div class="planner-library-head">
+            <span class="eyebrow">Recipe library</span>
+            <p class="planner-library-hint">Drag any dish onto the calendar, or click <b>Place</b> to assign a day.</p>
+          </div>
+
+          <label class="recipe-search-box planner-search-box" for="plannerSearch">
+            <span class="visually-hidden">Search recipes for planner</span>
+            <span class="search-glyph" aria-hidden="true">⌕</span>
+            <input id="plannerSearch" type="search" placeholder="Search dishes or ingredients…" autocomplete="off">
+          </label>
+
+          <div class="planner-library-filters">
+            <div class="planner-diet-pills" id="plannerDietFilters" role="group" aria-label="Filter library by diet"></div>
+            <label class="recipe-select-field">
+              <span>Max prep time</span>
+              <select id="plannerMaxTime">
+                <option value="0">Any time</option>
+                <option value="15">15 min or less</option>
+                <option value="30">30 min or less</option>
+                <option value="45">45 min or less</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="planner-recipe-list" id="plannerRecipeList" aria-live="polite"></div>
+        </aside>
+
+        <section class="planner-calendar-wrap" aria-label="Weekly calendar">
+          <div class="planner-days-grid" id="plannerDaysGrid"></div>
+        </section>
+      </div>
+
+      <section class="grocery-section" id="grocerySection" aria-labelledby="groceryHeading">
+        <div class="grocery-header">
+          <div>
+            <p class="eyebrow">Automated shopping list</p>
+            <h2 id="groceryHeading">Consolidated<br><em>grocery list.</em></h2>
+            <p class="grocery-subtitle" id="grocerySubtitle">Schedule meals above to generate a merged shopping list grouped by aisle.</p>
+          </div>
+          <div class="grocery-actions">
+            <button class="button button-dark" id="copyGroceryBtn" type="button">Copy list</button>
+            <button class="button button-light grocery-print-btn" id="printGroceryBtn" type="button">Print list</button>
+            <button class="text-link" id="uncheckGroceryBtn" type="button">Uncheck all</button>
+            <a class="text-link" href="inquire.html?service=weekly-meals">Have Telah cook this week <span>↗</span></a>
+          </div>
+        </div>
+        <p class="form-message" id="groceryStatus" aria-live="polite"></p>
+        <div class="grocery-grid" id="groceryGrid"></div>
+        <div class="grocery-empty" id="groceryEmpty">
+          <p>Your weekly calendar is currently open. Drag a recipe into Monday–Sunday or load our sample week to build your consolidated shopping list.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer landscape-footer" style="min-height:26rem">
+    <div class="footer-land"></div>
+    <div class="footer-content" style="min-height:26rem">
+      <div class="footer-big">Food<br><em>heals.</em></div>
+      <div class="footer-bottom">
+        <a class="wordmark wordmark-light" href="index.html"><img class="wordmark-crest" src="assets/logo/healthier-chef-crest-dark.png" alt="Healthier Chef" width="836" height="438" loading="lazy"></a>
+        <nav>
+          <a href="recipes.html">Recipes</a>
+          <a href="meal-planner.html">Meal Planner</a>
+          <a href="blog.html">Journal</a>
+          <a href="faq.html">FAQ</a>
+          <a href="shop.html">Services</a>
+          <a href="inquire.html">Start an inquiry</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+        </nav>
+      </div>
+      <div class="footer-connect"><p class="footer-connect-name">Telah Quemere, CNHP, AADP <span>Holistic Chef</span></p><nav aria-label="Contact and social"><a href="tel:+16466622371">646-662-2371</a><a href="https://healthierchef.com" target="_blank" rel="noopener">Healthierchef.com</a></nav></div>
+      <p class="health-note">Healthier Chef shares food and wellness information for general education only. It is not medical advice and is not meant to diagnose, treat, or cure any condition. Please consult your healthcare provider before making changes to manage a health concern.</p>
+    </div>
+  </footer>
+
+  <!-- Accessible slot assignment / recipe preview modal -->
+  <div class="modal-shell" id="assignModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <article class="modal-card assign-modal-card" role="dialog" aria-modal="true" aria-labelledby="assignModalTitle">
+      <button class="icon-button modal-close" data-close-modal aria-label="Close dialog">×</button>
+      <p class="eyebrow" id="assignModalMeta"></p>
+      <h2 id="assignModalTitle"></h2>
+      <p id="assignModalDesc"></p>
+      <div class="assign-modal-form">
+        <label>
+          <span>Day of week</span>
+          <select id="assignDaySelect"></select>
+        </label>
+        <label>
+          <span>Meal slot</span>
+          <select id="assignSlotSelect">
+            <option value="breakfast">Breakfast</option>
+            <option value="lunch">Lunch</option>
+            <option value="dinner">Dinner</option>
+          </select>
+        </label>
+        <button class="button button-dark" id="assignConfirmBtn" type="button">Save to calendar</button>
+      </div>
+    </article>
+  </div>
+
+  <script type="module" src="scripts/meal-planner.js"></script>
+</body>
+</html>
