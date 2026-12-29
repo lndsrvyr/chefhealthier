@@ -276,7 +276,7 @@ ${SERVICE_AREAS.map(area => `    <Placemark>
 // robots.txt, sitemap.xml, llms.txt
 const indexable = ['index.html', 'inquire.html', ...SERVICES.map(service => service.page), 'faq.html', 'author/telah.html', 'blog.html', 'blog/tag/recipes.html', 'shop.html', 'sitemap.html', 'privacy.html', 'terms.html',
   ...readdirSync(join(root, 'locations')).filter(name => name.endsWith('.html')).map(name => `locations/${name}`)];
-save('robots.txt', !SITE.origin ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /api/\nDisallow: /uploads/\nDisallow: /data/\nDisallow: /docs/\n${SITE.origin ? `\nSitemap: ${absolute('sitemap.xml')}\n` : ''}`);
+save('robots.txt', !SITE.origin ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\nDisallow: /api/\nDisallow: /uploads/\nDisallow: /data/\nDisallow: /docs/\n${SITE.origin ? `\nSitemap: ${absolute('sitemap.xml')}\n` : ''}`);
 if (SITE.origin) {
   save('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(file => `  <url><loc>${esc(pageUrl(file))}</loc><priority>${PAGES[file]?.priority || (file.startsWith('locations/') ? '0.7' : '0.5')}</priority></url>`).join('\n')}\n</urlset>\n`);
   save('geositemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:geo="http://www.google.com/geo/schemas/sitemap/1.0">\n  <url>\n    <loc>${esc(absolute('locations.kml'))}</loc>\n    <geo:geo><geo:format>kml</geo:format></geo:geo>\n  </url>\n</urlset>\n`);

@@ -45,7 +45,6 @@ const STATIC_DIRS = [
   'styles',
   'telah',
   'textures',
-  'uploads',
 ];
 
 const SKIPPED_SCRIPTS = new Set([
@@ -98,11 +97,11 @@ for (const dir of STATIC_DIRS) {
   copiedFiles += copyFilteredDir(src, resolve(OUT_DIR, dir));
 }
 
-// Copy browser runtime scripts only (exclude Node test/build tooling)
+// Copy browser runtime scripts only (exclude Node .mjs build/test/QA scripts)
 copiedFiles += copyFilteredDir(
   resolve(ROOT, 'scripts'),
   resolve(OUT_DIR, 'scripts'),
-  (_srcPath, name) => !name.endsWith('.test.mjs') && !SKIPPED_SCRIPTS.has(name),
+  (_srcPath, name) => !name.endsWith('.mjs') && !SKIPPED_SCRIPTS.has(name),
 );
 
 // Materialize fallback assets under dist/assets/* so Vercel CDN serves them directly

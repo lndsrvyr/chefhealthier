@@ -14,6 +14,7 @@
     "lint": "node --check app.mjs && node --check server.js && node --check runtime-adapter.mjs && node --check api/index.mjs && node --check scripts/build-public.mjs",
     "verify": "node scripts/verify.mjs",
     "test": "node --test scripts/*.test.mjs",
+    "qa": "node --no-warnings scripts/production-check.mjs",
     "check": "npm run verify && npm test"
   },
   "dependencies": {
