@@ -381,3 +381,118 @@ a.experience-tile { text-decoration: none; }
   .grocery-aisle-card { break-inside: avoid; border-color: #ccc; background: #fff; }
 }
 
+/* ---------- Built-in step countdown timers ---------- */
+.step-timer { display: grid; gap: .45rem; margin-top: .6rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--paper); transition: border-color .2s ease, background-color .2s ease; }
+.step-timer.is-compact { padding: .6rem .75rem; gap: .38rem; }
+.step-timer[data-timer-state="running"] { border-color: var(--moss); background: #f2f4ee; }
+.step-timer[data-timer-state="done"] { border-color: var(--copper); background: #f8efe9; }
+.step-timer-top { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+.step-timer-name { color: var(--muted); font: .64rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.step-timer-readout { color: var(--forest); font: 500 1.25rem/1 var(--mono); letter-spacing: .02em; }
+.step-timer[data-timer-state="done"] .step-timer-readout { color: var(--copper); }
+.step-timer-track { position: relative; height: 3px; border-radius: 999px; background: rgba(29,40,32,.14); overflow: hidden; }
+.step-timer-fill { display: block; width: 100%; height: 100%; background: var(--forest); transform: scaleX(0); transform-origin: left center; transition: transform .22s linear; will-change: transform; }
+.step-timer[data-timer-state="done"] .step-timer-fill { background: var(--copper); }
+.step-timer-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.timer-btn { min-height: 2.1rem; min-width: 2.1rem; padding: .25rem .6rem; border: 1px solid rgba(29,40,32,.26); border-radius: .35rem; background: transparent; color: var(--forest); cursor: pointer; font: .66rem var(--mono); letter-spacing: .05em; text-transform: uppercase; transition: background-color .16s ease, color .16s ease, border-color .16s ease; }
+.timer-btn:hover { background: var(--linen); }
+.timer-btn-primary { background: var(--forest); color: var(--paper); border-color: var(--forest); padding-inline: .8rem; }
+.timer-btn-primary:hover { background: var(--forest-deep); }
+.step-timer-status { margin: 0; color: var(--copper); font: 500 .66rem/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.step-timer-status[hidden] { display: none; }
+
+.card-timer-block { display: grid; gap: .38rem; margin-top: .5rem; padding-top: .65rem; border-top: 1px solid var(--line); }
+.card-timer-kicker { color: var(--muted); font: .62rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.card-timer-tabs { display: flex; flex-wrap: wrap; gap: .3rem; }
+.card-timer-tab { min-height: 1.9rem; padding: .2rem .55rem; border: 1px solid var(--line); border-radius: .35rem; background: transparent; color: var(--muted); cursor: pointer; font: .6rem var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.card-timer-tab:hover { color: var(--forest); border-color: rgba(29,40,32,.3); }
+.card-timer-tab.is-active { background: var(--forest); color: var(--paper); border-color: var(--forest); }
+
+.recipe-macro-line { margin: 0; color: var(--forest); font: 500 .7rem/1.4 var(--mono); letter-spacing: .02em; }
+.recipe-card-secondary { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.recipe-delete-btn { color: #8c3726; }
+
+/* ---------- Featured recipe home nutrition & timers ---------- */
+.featured-nutrition-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .6rem; margin-top: 1rem; color: var(--forest); font: .8rem/1.5 var(--mono); }
+.featured-nutrition-line strong { font-weight: 600; }
+.featured-nut-note { color: var(--muted); font-size: .72rem; }
+.featured-timers-panel { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.featured-timers-panel .eyebrow { display: block; margin-bottom: .75rem; color: var(--copper); }
+.featured-timers-grid { display: grid; gap: .7rem; }
+
+/* ---------- Custom Recipe Generator ---------- */
+.recipe-generator-panel { display: grid; gap: 1.25rem; padding: clamp(1.35rem, 3vw, 2.2rem); border: 1px solid var(--line); border-radius: .85rem; background: var(--linen); }
+.recipe-generator-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 2.2rem; }
+.recipe-generator-head .eyebrow { color: var(--copper); margin: 0 0 .35rem; }
+.recipe-generator-head h2 { margin: 0 0 .5rem; font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 2.8rem); letter-spacing: -.035em; line-height: 1; }
+.recipe-generator-head h2 em { color: var(--copper); }
+.recipe-generator-sub { margin: 0; max-width: 36rem; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.recipe-generator-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .8rem 1rem; }
+.recipe-generator-controls .recipe-select-field { min-width: 12rem; }
+.recipe-generator-controls .button { min-height: 3.1rem; padding-inline: 1.5rem; }
+.generator-status { margin: 0; color: var(--forest); font-size: .9rem; }
+.generator-status:empty { display: none; }
+
+.generated-preview[hidden] { display: none; }
+.generated-card { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 1.5rem; border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; background: #f6f3ec; }
+.generated-card-media { min-height: 15rem; background: var(--paper); }
+.generated-card-media img { width: 100%; height: 100%; object-fit: cover; }
+.generated-card-body { display: grid; align-content: start; gap: .65rem; padding: 1.35rem 1.45rem; }
+.generated-card-body h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.1; }
+.generated-macros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; padding: .75rem 0; border-block: 1px solid var(--line); }
+.generated-macros div { display: grid; gap: .1rem; }
+.generated-macros strong { font: 500 1.2rem/1.1 var(--mono); color: var(--forest); }
+.generated-macros span { color: var(--muted); font: .62rem/1.2 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.generated-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: .35rem; }
+.generated-actions .button { min-height: 2.75rem; }
+.generated-actions .button-light { border-color: rgba(29,40,32,.26); }
+
+/* ---------- Nutritional Calculator (Modal) ---------- */
+.nutrition-panel { display: grid; gap: 1rem; margin-bottom: 1.6rem; padding: 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: .7rem; background: #f6f3ec; }
+.nutrition-panel-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .9rem 1.4rem; }
+.nutrition-panel-head .eyebrow { color: var(--copper); display: block; margin-bottom: .2rem; }
+.nutrition-sub { margin: 0; color: var(--muted); font-size: .88rem; }
+.nutrition-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; }
+.serving-stepper { display: inline-flex; align-items: center; gap: .45rem; }
+.serving-stepper span { min-width: 5.8rem; text-align: center; font: 500 .78rem var(--mono); color: var(--forest); }
+.nutrition-mode-switch { display: inline-flex; gap: .3rem; }
+.nutrition-mode-switch .filter-pill { min-height: 2.15rem; padding: .3rem .7rem; font-size: .62rem; }
+
+.macro-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.macro-cell { display: grid; gap: .12rem; }
+.macro-label { color: var(--muted); font: .64rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.macro-cell strong { font: 500 clamp(1.35rem, 2.5vw, 1.85rem)/1.05 var(--mono); color: var(--forest); }
+.macro-cell small { color: var(--muted); font-size: .74rem; }
+.macro-bar { display: flex; width: 100%; height: 6px; border-radius: 999px; overflow: hidden; background: var(--linen); }
+.macro-seg-protein { display: block; height: 100%; background: var(--forest); }
+.macro-seg-carbs { display: block; height: 100%; background: var(--moss); }
+.macro-seg-fat { display: block; height: 100%; background: var(--copper); }
+.macro-legend { margin: 0; color: var(--muted); font: .68rem/1.4 var(--mono); letter-spacing: .03em; }
+
+.nutrition-breakdown-details { border-top: 1px solid var(--line); padding-top: .6rem; }
+.nutrition-breakdown-details summary { cursor: pointer; color: var(--forest); font: .68rem var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.nutrition-table-wrap { overflow-x: auto; margin-top: .6rem; }
+.nutrition-table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.nutrition-table th, .nutrition-table td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--line); }
+.nutrition-table th { color: var(--muted); font: .62rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+
+.recipe-step-text { margin: 0; }
+.custom-timer-bar { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line); display: grid; gap: .5rem; }
+.custom-timer-bar .eyebrow { color: var(--copper); }
+.custom-timer-form { display: flex; align-items: center; gap: .5rem; }
+.custom-timer-form input { width: 4.5rem; min-height: 2.2rem; padding: .25rem .45rem; border: 1px solid rgba(29,40,32,.26); border-radius: .35rem; background: var(--paper); color: var(--ink); font: .9rem var(--mono); }
+.custom-timer-form span { color: var(--muted); font: .72rem var(--mono); text-transform: uppercase; }
+
+.planner-day-macros { margin: -.25rem 0 0; color: var(--moss); font: 500 .62rem/1.3 var(--mono); letter-spacing: .02em; }
+
+@media (max-width: 820px) {
+  .generated-card { grid-template-columns: 1fr; }
+  .macro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .generated-macros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recipe-generator-controls { width: 100%; }
+  .recipe-generator-controls .recipe-select-field, .recipe-generator-controls .button { flex: 1 1 100%; }
+}
+
+

@@ -105,6 +105,38 @@
         </div>
       </section>
 
+      <section class="recipe-generator-panel" id="recipeGenerator" aria-labelledby="generatorHeading">
+        <div class="recipe-generator-head">
+          <div>
+            <p class="eyebrow">Custom Recipe Builder</p>
+            <h2 id="generatorHeading">Generate a recipe<br><em>for your plate.</em></h2>
+            <p class="recipe-generator-sub" id="generatorRestrictions">Follows your active filters above—every ingredient is verified before building the bowl.</p>
+          </div>
+          <div class="recipe-generator-controls">
+            <label class="recipe-select-field">
+              <span>Focus ingredient</span>
+              <select id="generatorFocus">
+                <option value="">Any ingredient</option>
+                <option value="salmon">Wild salmon</option>
+                <option value="chicken">Organic chicken</option>
+                <option value="eggs">Pasture-raised eggs</option>
+                <option value="tofu">Organic tofu</option>
+                <option value="tempeh">Organic tempeh</option>
+                <option value="chickpeas">Chickpeas</option>
+                <option value="hemp">Hemp seeds</option>
+                <option value="quinoa">Red quinoa</option>
+                <option value="cauliflower">Cauliflower rice</option>
+                <option value="kale">Lacinato kale</option>
+                <option value="avocado">Avocado</option>
+              </select>
+            </label>
+            <button class="button button-dark" id="generateRecipeBtn" type="button">Generate recipe</button>
+          </div>
+        </div>
+        <p class="form-message generator-status" id="generatorStatus" aria-live="polite"></p>
+        <div class="generated-preview" id="generatedPreview" hidden></div>
+      </section>
+
       <div class="recipe-catalog-grid" id="recipeGrid" aria-live="polite"></div>
       <div class="faq-empty" id="recipeEmpty" hidden>
         <p>No recipes match your selected filters.</p>
@@ -143,6 +175,47 @@
       <h2 id="recipeModalTitle"></h2>
       <p class="recipe-modal-desc" id="recipeModalDesc"></p>
       <img class="recipe-modal-img" id="recipeModalImg" src="assets/photos/recipe1.jpg" alt="" loading="lazy">
+
+      <section class="nutrition-panel" id="recipeNutritionPanel" aria-labelledby="nutritionHeading">
+        <div class="nutrition-panel-head">
+          <div>
+            <span class="eyebrow" id="nutritionHeading">Nutritional calculator (estimated)</span>
+            <p class="nutrition-sub" id="nutritionBasisLabel">Calculated from ingredient quantities</p>
+          </div>
+          <div class="nutrition-controls">
+            <div class="serving-stepper" role="group" aria-label="Adjust servings">
+              <button class="timer-btn" id="servingMinus" type="button" aria-label="Decrease servings">−</button>
+              <span class="tabular-nums" id="servingValue">2 servings</span>
+              <button class="timer-btn" id="servingPlus" type="button" aria-label="Increase servings">+</button>
+            </div>
+            <div class="nutrition-mode-switch" role="group" aria-label="Nutrition display mode">
+              <button class="filter-pill is-active" id="nutModeServing" type="button" aria-pressed="true">Per serving</button>
+              <button class="filter-pill" id="nutModeTotal" type="button" aria-pressed="false">Whole recipe</button>
+            </div>
+          </div>
+        </div>
+        <div class="macro-grid" id="recipeMacroGrid"></div>
+        <div class="macro-bar" id="recipeMacroBar" aria-hidden="true"></div>
+        <p class="macro-legend tabular-nums" id="recipeMacroLegend"></p>
+        <details class="nutrition-breakdown-details">
+          <summary>Ingredient-by-ingredient breakdown</summary>
+          <div class="nutrition-table-wrap">
+            <table class="nutrition-table">
+              <thead>
+                <tr>
+                  <th>Ingredient</th>
+                  <th>Calories</th>
+                  <th>Protein</th>
+                  <th>Carbs</th>
+                  <th>Fat</th>
+                </tr>
+              </thead>
+              <tbody id="nutritionBreakdownBody"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
       <div class="recipe-modal-planner-bar">
         <span class="eyebrow">Add to weekly meal plan</span>
         <div class="recipe-modal-planner-controls">
@@ -175,8 +248,9 @@
           <ul class="recipe-modal-list" id="recipeModalIngredients"></ul>
         </div>
         <div>
-          <span class="eyebrow">Preparation</span>
+          <span class="eyebrow">Preparation &amp; step timers</span>
           <ol class="recipe-modal-steps" id="recipeModalSteps"></ol>
+          <div class="custom-timer-bar" id="modalCustomTimerWrap"></div>
         </div>
       </div>
     </article>

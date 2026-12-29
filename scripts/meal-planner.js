@@ -1,8 +1,10 @@
-import { DIETARY_OPTIONS, RECIPES, consolidateGroceryList, filterRecipes, recipeById } from '../content/recipes.js';
+import { DIETARY_OPTIONS, RECIPES, consolidateGroceryList, filterRecipes } from '../content/recipes.js';
+import { calculateRecipeNutrition } from '../content/nutrition.js';
 
 const PLAN_STORAGE_KEY = 'healthier_chef_meal_plan_v1';
 const CHECKED_STORAGE_KEY = 'healthier_chef_grocery_checked_v1';
 const SCALE_STORAGE_KEY = 'healthier_chef_portion_scale_v1';
+const GENERATED_STORAGE_KEY = 'healthier_chef_generated_recipes_v1';
 
 const DAYS = [
   { id: 'mon', label: 'Monday', short: 'Mon' },
@@ -47,6 +49,19 @@ function writeStorageJSON(key, value) {
   } catch {
     // Ignore storage quota errors in restricted browsing modes
   }
+}
+
+function readGeneratedRecipes() {
+  const saved = readStorageJSON(GENERATED_STORAGE_KEY, []);
+  return Array.isArray(saved) ? saved : [];
+}
+
+function getAllRecipes() {
+  return [...readGeneratedRecipes(), ...RECIPES];
+}
+
+function findRecipeById(id) {
+  return getAllRecipes().find(recipe => recipe.id === id) || null;
 }
 
 const state = {
@@ -163,7 +178,7 @@ function renderDietFilters() {
 
 function renderLibrary() {
   if (!libraryListEl) return;
-  const filtered = filterRecipes(RECIPES, {
+  const filtered = filterRecipes(getAllRecipes(), {
     query: state.query,
     diets: Array.from(state.diets),
     maxPrepMinutes: state.maxPrepMinutes,
@@ -214,7 +229,7 @@ function renderLibrary() {
 
   libraryListEl.querySelectorAll('[data-assign-recipe]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const recipe = recipeById(btn.dataset.assignRecipe);
+      const recipe = findRecipeById(btn.dataset.assignRecipe);
       if (recipe) openAssignModal(recipe);
     });
   });
@@ -226,12 +241,17 @@ function renderCalendar() {
 
   daysGridEl.innerHTML = DAYS.map(day => {
     const dayPlan = state.plan[day.id] || {};
+    let dayKcal = 0;
+    let dayProtein = 0;
+
     const slotsHtml = SLOTS.map(slot => {
       const recipeId = dayPlan[slot.id];
-      const recipe = recipeId ? recipeById(recipeId) : null;
-      if (recipe) plannedCount += 1;
-
+      const recipe = recipeId ? findRecipeById(recipeId) : null;
       if (recipe) {
+        plannedCount += 1;
+        const nut = calculateRecipeNutrition(recipe);
+        dayKcal += nut.perServing.calories;
+        dayProtein += nut.perServing.protein;
         return `
           <div class="planner-slot is-filled" data-day="${esc(day.id)}" data-slot="${esc(slot.id)}">
             <span class="planner-slot-label">${esc(slot.label)}</span>
@@ -239,7 +259,7 @@ function renderCalendar() {
               <img src="${esc(recipe.image)}" alt="${esc(recipe.title)}" loading="lazy" referrerpolicy="no-referrer">
               <div class="planner-slot-copy">
                 <strong title="${esc(recipe.title)}">${esc(recipe.title)}</strong>
-                <span class="tabular-nums">${recipe.prepMinutes} min</span>
+                <span class="tabular-nums">${recipe.prepMinutes}m · ${nut.perServing.calories} kcal</span>
               </div>
               <button class="planner-slot-remove" type="button" data-remove-slot="${esc(day.id)}:${esc(slot.id)}" aria-label="Remove ${esc(recipe.title)} from ${esc(day.label)} ${esc(slot.label)}">×</button>
             </div>
@@ -255,12 +275,17 @@ function renderCalendar() {
       `;
     }).join('');
 
+    const dayNutLine = dayKcal > 0
+      ? `<p class="planner-day-macros tabular-nums">${Math.round(dayKcal)} kcal · ${Math.round(dayProtein)}g P</p>`
+      : '';
+
     return `
       <section class="planner-day-col" aria-label="${esc(day.label)}">
         <header class="planner-day-head">
           <h2>${esc(day.label)}</h2>
           <span class="planner-day-short">${esc(day.short)}</span>
         </header>
+        ${dayNutLine}
         <div class="planner-day-slots">${slotsHtml}</div>
       </section>
     `;
@@ -343,7 +368,7 @@ function renderCalendar() {
         moveOrSwapSlot(payload.day, payload.slot, targetDay, targetSlot);
       } else {
         setSlotRecipe(targetDay, targetSlot, payload.recipeId);
-        const recipe = recipeById(payload.recipeId);
+        const recipe = findRecipeById(payload.recipeId);
         const dayObj = DAYS.find(d => d.id === targetDay);
         if (recipe && dayObj) {
           showBanner(`Added "${recipe.title}" to ${dayObj.label} ${targetSlot}.`);
@@ -355,7 +380,7 @@ function renderCalendar() {
 }
 
 function renderGroceryList() {
-  const groups = consolidateGroceryList(state.plan, RECIPES, state.scale);
+  const groups = consolidateGroceryList(state.plan, getAllRecipes(), state.scale);
   const totalItems = groups.reduce((sum, g) => sum + g.items.length, 0);
 
   if (grocerySubtitleEl) {
@@ -497,7 +522,7 @@ clearWeekBtn?.addEventListener('click', () => {
 });
 
 copyGroceryBtn?.addEventListener('click', async () => {
-  const groups = consolidateGroceryList(state.plan, RECIPES, state.scale);
+  const groups = consolidateGroceryList(state.plan, getAllRecipes(), state.scale);
   if (!groups.length) {
     groceryStatusEl.textContent = 'Add at least one meal to copy a grocery list.';
     return;
@@ -534,7 +559,7 @@ uncheckGroceryBtn?.addEventListener('click', () => {
 const params = new URLSearchParams(location.search);
 const addId = params.get('add');
 if (addId) {
-  const preselected = recipeById(addId);
+  const preselected = findRecipeById(addId);
   if (preselected) {
     setTimeout(() => openAssignModal(preselected), 80);
   }
