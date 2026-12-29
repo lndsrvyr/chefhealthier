@@ -168,7 +168,24 @@ async function sha256(value) {
 // project owner and every collaborator are admins. The listed usernames are
 // pinned to the first websim user id seen for them, so a later rename or
 // re-registration of the same username cannot inherit admin access.
+function timingSafeEqualString(a, b) {
+  const left = new TextEncoder().encode(String(a || ''));
+  const right = new TextEncoder().encode(String(b || ''));
+  if (left.length !== right.length) return false;
+  let diff = 0;
+  for (let i = 0; i < left.length; i += 1) diff |= left[i] ^ right[i];
+  return diff === 0;
+}
+
 async function getAdmin(request, env) {
+  const configuredToken = typeof env?.ADMIN_API_TOKEN === 'string' ? env.ADMIN_API_TOKEN.trim() : '';
+  if (configuredToken) {
+    const authHeader = request.headers.get('authorization') || '';
+    const match = authHeader.match(/^Bearer\s+(.+)$/i);
+    if (match && timingSafeEqualString(match[1].trim(), configuredToken)) {
+      return { userId: 'env-admin', username: 'admin', email: env.INQUIRY_TO_EMAIL || 'admin', role: 'admin', identity: true };
+    }
+  }
   const userId = request.headers.get('x-websim-user-id');
   const username = request.headers.get('x-websim-username')?.trim() || '';
   if (!userId || !username) return null;
@@ -1631,6 +1648,11 @@ async function handleCoverageLookup(url) {
 
 export default {
   async fetch(request, env) {
+    if (request.method === 'HEAD') {
+      const getRequest = new Request(request.url, { method: 'GET', headers: request.headers });
+      const res = await this.fetch(getRequest, env);
+      return new Response(null, { status: res.status, headers: res.headers });
+    }
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
     try {

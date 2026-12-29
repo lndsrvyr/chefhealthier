@@ -62,7 +62,7 @@ const sitemapLocs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => m
 if (!sitemap.startsWith('<?xml') || !sitemap.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')) fail('sitemap XML header or namespace is invalid');
 if (SITE.origin) {
   if (!sitemapLocs.length || new Set(sitemapLocs).size !== sitemapLocs.length || sitemapLocs.some(loc => !loc.startsWith(SITE.origin))) fail('sitemap URLs must be absolute, unique, and on the approved host');
-  if (!sitemapLocs.some(loc => loc.endsWith('/privacy.html')) || !sitemapLocs.some(loc => loc.endsWith('/inquire.html'))) fail('legal and inquiry pages are missing from sitemap');
+  if (!sitemapLocs.some(loc => loc.endsWith('/privacy') || loc.endsWith('/privacy.html')) || !sitemapLocs.some(loc => loc.endsWith('/inquire') || loc.endsWith('/inquire.html'))) fail('legal and inquiry pages are missing from sitemap');
 } else {
   if (sitemapLocs.length) fail('staging build (no SITE.origin) must not advertise sitemap URLs');
   if (!/^User-agent: \*\nDisallow: \/\n$/.test(readFileSync(join(root, 'robots.txt'), 'utf8'))) fail('staging robots.txt must disallow everything');

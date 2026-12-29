@@ -4,11 +4,14 @@
   "version": "1.0.0",
   "description": "Healthier Chef static editorial experience",
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "node --no-warnings app.mjs",
     "start": "node --no-warnings app.mjs",
-    "build": "node --check app.mjs && node --check server.js",
-    "lint": "node --check app.mjs && node --check server.js",
+    "build": "node --check app.mjs && node --check server.js && node --check runtime-adapter.mjs && node --check api/index.mjs && node scripts/build-public.mjs",
+    "lint": "node --check app.mjs && node --check server.js && node --check runtime-adapter.mjs && node --check api/index.mjs && node --check scripts/build-public.mjs",
     "verify": "node scripts/verify.mjs",
     "test": "node --test scripts/*.test.mjs",
     "check": "npm run verify && npm test"
